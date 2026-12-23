@@ -1,0 +1,28 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName sans-serif
+skinparam componentStyle uml2
+
+title Muzika - diagramme de composants
+
+interface "ProvideMusic" as PM
+interface "API iTunes\n(JSON, RSS, lookup)" as API_I
+interface "API Deezer\n(JSONP recherche + charts)" as API_D
+
+component "MusicView" as View
+component "MusicController" as Ctrl
+component "MusicService" as Svc
+component "ItunesProvider" as Itunes
+component "DeezerProvider" as Deezer
+component "format.js" as Utils
+
+Ctrl --> View : événements / render
+Ctrl --> Svc : search(query, ids) / featured(ids)
+Svc --> Utils : utilise
+View --> Utils : utilise
+Itunes --() PM
+Deezer --() PM
+Svc --( PM
+Itunes --( API_I
+Deezer --( API_D
+@enduml

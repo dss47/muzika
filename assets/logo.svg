@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Muzika">
+  <rect x="0.75" y="0.75" width="30.5" height="30.5" rx="9" fill="#101016" stroke="#2a2a38" stroke-width="1.5"/>
+  <rect x="4.6" y="5" width="2.8" height="22" rx="1.4" fill="#f2f2f5"/>
+  <rect x="9.6" y="10" width="2.8" height="12" rx="1.4" fill="#f2f2f5"/>
+  <rect x="14.6" y="5" width="2.8" height="22" rx="1.4" fill="#8f7dff"/>
+  <rect x="19.6" y="10" width="2.8" height="12" rx="1.4" fill="#f2f2f5"/>
+  <rect x="24.6" y="5" width="2.8" height="22" rx="1.4" fill="#f2f2f5"/>
+</svg>

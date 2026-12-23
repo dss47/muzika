@@ -1,0 +1,61 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName sans-serif
+autonumber "<b>0"
+
+title Muzika - diagramme de séquence
+
+actor "Utilisateur" as U
+participant "MusicController" as C
+participant "MusicService" as S
+participant "ItunesProvider" as I
+participant "DeezerProvider" as D
+participant "API iTunes" as IA
+participant "API Deezer" as DA
+participant "MusicView" as V
+
+U -> C : taper ou cliquer
+activate C
+C -> V : setLoading() (3 points animés)
+C -> S : searchNow() / showFeatured() → search(query, ids) / featured(ids)
+activate S
+
+par en parallèle
+  S -> I : search(query) ou featured()
+  activate I
+  alt recherche
+    I -> IA : fetch JSON (Search API)
+    IA --> I : JSON
+  else accueil
+    I -> IA : fetch RSS Top Songs
+    IA --> I : RSS
+    I -> IA : fetch lookup (ids)
+    IA --> I : JSON
+  end
+  I --> S : { tracks, artists }
+  deactivate I
+else
+  S -> D : search(query) ou featured()
+  activate D
+  alt recherche
+    D -> DA : JSONP /search + /search/artist
+    DA --> D : JSONP
+  else accueil
+    D -> DA : JSONP /chart/0/tracks + /chart/0/artists
+    DA --> D : JSONP
+  end
+  D --> S : { tracks, artists }
+  deactivate D
+end
+
+S -> S : fusionner et regrouper par clé
+note right of S : un fournisseur en échec\najoute une entrée dans errors
+S --> C : { trackGroups, artistGroups, errors }
+deactivate S
+
+C -> V : render(résultat, providers, viewMode, featured)
+activate V
+V -> U : cartes, artistes, statut
+deactivate V
+deactivate C
+@enduml

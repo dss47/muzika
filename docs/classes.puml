@@ -1,0 +1,53 @@
+@startuml
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam defaultFontName sans-serif
+hide empty members
+
+title Muzika - Diagramme de classes
+
+class MusicView {
+  + render(result, providers, viewMode, featured)
+}
+
+class MusicController {
+  - view: MusicView
+  - service: MusicService
+  + init()
+  + searchNow()
+  + showFeatured()
+}
+
+class MusicService {
+  - providers: ProvideMusic[]
+  + search(query, providerIds)
+  + featured(providerIds)
+}
+
+abstract class ProvideMusic {
+  + id: string
+  + label: string
+  + search(query)
+  + featured()
+}
+
+class ItunesProvider {
+  + id = "itunes"
+  + label = "iTunes"
+  + search(query)
+  + featured()
+}
+
+class DeezerProvider {
+  + id = "deezer"
+  + label = "Deezer"
+  + search(query)
+  + featured()
+}
+
+MusicController --> MusicView : met à jour
+MusicController --> MusicService : demande les données
+MusicService --> ProvideMusic : utilise
+ItunesProvider --|> ProvideMusic
+DeezerProvider --|> ProvideMusic
+@enduml

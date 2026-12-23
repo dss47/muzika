@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Muzika</title>
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="assets/style.css?v=9" />
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <button type="button" id="brand-home" class="brand" aria-label="Muzika home">
+        <img class="brand-mark" src="assets/logo.svg" width="24" height="24" alt="" />
+        <span class="brand-name">Muzika</span>
+      </button>
+
+      <nav class="nav" aria-label="Views">
+        <h2 class="side-title">Browse</h2>
+        <button type="button" class="nav-item" data-view="all">All</button>
+        <button type="button" class="nav-item" data-view="tracks">Tracks</button>
+        <button type="button" class="nav-item" data-view="artists">Artists</button>
+      </nav>
+
+      <div class="side-block">
+        <h2 class="side-title">Providers</h2>
+        <div id="filters" class="chips" aria-label="Providers"></div>
+      </div>
+
+      <div class="side-block">
+        <h2 class="side-title">Try searching</h2>
+        <div id="suggestions" class="suggestions"></div>
+      </div>
+    </aside>
+
+    <div class="content">
+      <header class="topbar">
+        <form id="search-form" class="search" autocomplete="off">
+          <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="16.5" y1="16.5" x2="21" y2="21"></line>
+          </svg>
+          <input id="search" type="search" value="daft punk" placeholder="Search a track or artist…" aria-label="Search tracks and artists" />
+          <button type="submit">Search</button>
+        </form>
+        <p id="status" class="status" role="status"></p>
+      </header>
+
+      <main>
+        <div id="loader" class="loader" role="status" aria-label="Loading" hidden>
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+
+        <section id="tracks-group" class="group">
+          <h2 id="tracks-title" class="group-title">Tracks</h2>
+          <div id="results" class="track-grid"></div>
+        </section>
+
+        <section id="artists-group" class="group">
+          <h2 id="artists-title" class="group-title">Artists</h2>
+          <div id="artists" class="artist-row"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <template id="card-template">
+    <article class="track-card">
+      <div class="art-slot"></div>
+      <div class="track-body">
+        <h3 class="title"></h3>
+        <p class="artist"></p>
+        <p class="album"></p>
+        <div class="meta">
+          <span class="duration"></span>
+          <div class="providers"></div>
+        </div>
+      </div>
+    </article>
+  </template>
+
+  <template id="artist-template">
+    <article class="artist-card">
+      <div class="avatar-slot"></div>
+      <h3 class="artist-name"></h3>
+      <p class="artist-meta"></p>
+      <div class="providers"></div>
+    </article>
+  </template>
+
+  <script type="module" src="app/main.js"></script>
+</body>
+</html>
